@@ -1,0 +1,1966 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>收集星星的人：外公的青春與打拚回憶錄</title>
+<style>
+  
+
+  :root {
+    --bg-page: #f5f0e6;
+    --bg-card: #fffdf9;
+    --bg-sidebar: #fbf8f1;
+    --text-main: #2d261e;
+    --text-muted: #6e6253;
+    --accent: #8c5a2b;
+    --accent-soft: #f0e4d2;
+    --accent-gold: #c68b00;
+    --border: #e4dac8;
+    --shadow: 0 10px 30px rgba(60, 40, 20, 0.08);
+    --sidebar-width: 270px;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-page);
+    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+    color: var(--text-main);
+    line-height: 1.95;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Top Mobile Header */
+  .mobile-header {
+    display: none;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 253, 249, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .mobile-header-title {
+    font-family: "Noto Serif TC", serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--accent);
+  }
+  .menu-btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Reading progress bar */
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent-gold), var(--accent));
+    z-index: 200;
+    transition: width 0.1s ease-out;
+  }
+
+  /* Layout */
+  .page-layout {
+    display: flex;
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 28px 20px 80px;
+    gap: 32px;
+    align-items: flex-start;
+  }
+
+  /* Sidebar TOC */
+  .toc-sidebar {
+    width: var(--sidebar-width);
+    flex-shrink: 0;
+    position: sticky;
+    top: 28px;
+    background: var(--bg-sidebar);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 18px;
+    box-shadow: var(--shadow);
+    max-height: calc(100vh - 56px);
+    overflow-y: auto;
+  }
+  .toc-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+  }
+  .toc-heading {
+    font-family: "Noto Serif TC", serif;
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: var(--accent);
+    margin: 0;
+    letter-spacing: 1px;
+  }
+  .toc-close {
+    display: none;
+    background: transparent;
+    border: none;
+    font-size: 1.4rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 0 4px;
+  }
+  .toc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .toc-list li {
+    margin-bottom: 4px;
+  }
+  .toc-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text-main);
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: 0.94rem;
+    transition: background-color 0.2s, color 0.2s, transform 0.15s;
+  }
+  .toc-link:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+    transform: translateX(3px);
+  }
+  .toc-link.active {
+    background: var(--accent);
+    color: #ffffff;
+    font-weight: 500;
+  }
+  .toc-link.active .toc-num {
+    background: rgba(255, 255, 255, 0.22);
+    color: #fff;
+  }
+  .toc-num {
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 2px 7px;
+    border-radius: 6px;
+    flex-shrink: 0;
+    min-width: 34px;
+    text-align: center;
+  }
+  .toc-top-btn {
+    display: block;
+    text-align: center;
+    margin-top: 16px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+    background: #fff;
+    transition: all 0.2s;
+  }
+  .toc-top-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* Main Book Container */
+  .book-container {
+    flex: 1;
+    min-width: 0;
+    max-width: 820px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 48px 54px;
+  }
+
+  /* Cover */
+  .cover {
+    text-align: center;
+    padding: 18px 0 36px;
+    position: relative;
+  }
+  .cover-title-img {
+    max-width: 92%;
+    height: auto;
+    margin-bottom: 14px;
+  }
+  .divider-img {
+    max-width: 96%;
+    height: auto;
+    display: block;
+    margin: 18px auto;
+  }
+  .star-divider {
+    max-width: 98%;
+    height: auto;
+    display: block;
+    margin: 26px auto;
+  }
+  .hearts-divider {
+    text-align: center;
+    margin: 28px auto 12px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .cover-photo {
+    max-width: 480px;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.16);
+    margin: 16px auto;
+    display: block;
+  }
+  .cover-meta {
+    margin-top: 20px;
+    position: relative;
+  }
+  .school-name {
+    color: #c62828;
+    font-size: 1.55rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+  }
+  .student-info {
+    display: inline-block;
+    text-align: left;
+    color: #1a237e;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 2;
+  }
+  .leaf-left {
+    position: absolute;
+    left: 2%;
+    bottom: 0;
+    width: 100px;
+    opacity: 0.9;
+  }
+  .leaf-right {
+    position: absolute;
+    right: 2%;
+    top: 20px;
+    width: 100px;
+    opacity: 0.9;
+  }
+
+  /* Chapter Header */
+  .chapter-header {
+    text-align: center;
+    margin: 48px 0 26px;
+    scroll-margin-top: 72px;
+  }
+  .chapter-label {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 4px 14px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: "Noto Serif TC", "DFKai-SB", "BiauKai", serif;
+    font-size: 2.35rem;
+    font-weight: 900;
+    text-align: center;
+    margin: 0;
+    letter-spacing: 4px;
+    color: #b87e00;
+    text-shadow: 2px 2px 0 #7a4c00, 4px 4px 0 rgba(122, 76, 0, 0.14);
+    line-height: 1.3;
+  }
+
+  p {
+    font-size: 1.12rem;
+    margin: 0 0 18px;
+    text-align: justify;
+    text-indent: 2em;
+  }
+  p.no-indent {
+    text-indent: 0;
+  }
+  .drop-cap {
+    font-size: 3.6rem;
+    float: left;
+    line-height: 0.95;
+    padding-right: 10px;
+    padding-top: 4px;
+    font-weight: 700;
+    color: #3d2c1e;
+    text-indent: 0;
+    font-family: "Noto Serif TC", serif;
+  }
+
+  /* Image layouts */
+  .photo-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    align-items: flex-start;
+    margin: 24px 0;
+  }
+  .photo-card {
+    flex: 1 1 260px;
+    text-align: center;
+  }
+  .photo-card img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.14);
+    display: block;
+    margin: 0 auto;
+  }
+  .caption-red {
+    color: #c62828;
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin: 10px 0 4px;
+    text-align: center;
+  }
+  .caption-hollow {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #5c5043;
+    text-align: center;
+    letter-spacing: 2px;
+    margin: 10px 0 14px;
+  }
+  .float-right-box {
+    float: right;
+    width: 44%;
+    max-width: 300px;
+    margin: 4px 0 18px 24px;
+    text-align: center;
+  }
+  .float-right-box img {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.14);
+    display: block;
+    margin-bottom: 10px;
+  }
+  .clearfix::after {
+    content: "";
+    display: table;
+    clear: both;
+  }
+  .center-img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 20px auto;
+    border-radius: 6px;
+  }
+  .center-img.shadow {
+    box-shadow: 0 4px 14px rgba(0,0,0,0.14);
+  }
+  hr.page-break {
+    border: none;
+    border-top: 1px dashed #d8cfc0;
+    margin: 44px 0;
+  }
+
+  /* Floating Back to Top button */
+  .back-to-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(60, 40, 20, 0.25);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.25s;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+  }
+  .back-to-top:hover {
+    background: #6f451e;
+    transform: translateY(-2px);
+  }
+
+  /* Mobile Overlay */
+  .toc-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 140;
+  }
+  .toc-overlay.open {
+    display: block;
+  }
+
+  /* Footer */
+  .book-footer {
+    text-align: center;
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.92rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .mobile-header {
+      display: flex;
+    }
+    .page-layout {
+      padding: 16px 12px 60px;
+      gap: 0;
+    }
+    .toc-sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      max-height: 100vh;
+      border-radius: 0 16px 16px 0;
+      z-index: 150;
+      transform: translateX(-105%);
+      transition: transform 0.28s ease;
+    }
+    .toc-sidebar.open {
+      transform: translateX(0);
+    }
+    .toc-close {
+      display: inline-block;
+    }
+    .book-container {
+      padding: 28px 22px;
+      border-radius: 12px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .float-right-box {
+      float: none;
+      width: 100%;
+      max-width: 340px;
+      margin: 16px auto;
+    }
+    .leaf-left, .leaf-right {
+      display: none;
+    }
+    .section-title {
+      font-size: 1.85rem;
+    }
+    p {
+      font-size: 1.05rem;
+    }
+  }
+
+  @media print {
+    .toc-sidebar, .mobile-header, .back-to-top, .progress-bar {
+      display: none !important;
+    }
+    body {
+      background: #fff;
+    }
+    .book-container {
+      border: none;
+      box-shadow: none;
+      padding: 0;
+      max-width: 100%;
+    }
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-size: 17px;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: visible !important;
+  }
+
+  body {
+    font-family: "Noto Sans TC", sans-serif;
+    font-size: clamp(1rem, 1.35vw, 1.12rem);
+    line-height: 1.22;
+    margin: 0;
+    overflow-x: clip !important;
+  }
+
+  p, li, dd, blockquote {
+    font-size: 1rem;
+    line-height: 1.22;
+    margin-top: 0;
+    margin-bottom: 0.65rem;
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+
+  h1, .web-main-title {
+    font-family: "Noto Serif TC", serif;
+    font-size: clamp(1.85rem, 4.5vw, 2.5rem);
+    line-height: 1.15;
+    margin: 0 0 0.4rem;
+  }
+
+  h2, .chapter-title {
+    font-family: "Noto Serif TC", serif;
+    font-size: clamp(1.55rem, 3.8vw, 2.1rem);
+    line-height: 1.15;
+    margin: 0 0 0.35rem;
+  }
+
+  h3, .web-subtitle {
+    font-family: "Noto Serif TC", serif;
+    font-size: clamp(1.1rem, 2.4vw, 1.3rem);
+    line-height: 1.18;
+    margin: 0.35rem 0 0.3rem;
+  }
+
+  #cover,
+  .cover-section,
+  .book-container > section:first-child,
+  main > section:first-child {
+    padding-top: 0.15rem !important;
+    margin-top: 0 !important;
+  }
+
+  .layout,
+  .page-wrapper,
+  .book-layout,
+  .main-wrapper,
+  .content-wrapper {
+    display: flex;
+    align-items: flex-start;
+    overflow: visible !important;
+  }
+
+  aside,
+  .sidebar,
+  .toc-sidebar,
+  .left-sidebar,
+  .book-toc,
+  nav.toc {
+    position: sticky !important;
+    top: 16px !important;
+    align-self: flex-start !important;
+    max-height: calc(100vh - 32px) !important;
+    overflow-y: auto !important;
+    flex-shrink: 0;
+    z-index: 20;
+  }
+
+  .gratitude-heart-strip,
+  .gratitude-heart-strip * {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .missing-photo-placeholder {
+    border: 1px dashed #c59b43;
+    background: #fffdf7;
+    color: #7a5814;
+    padding: 0.65rem 0.9rem;
+    margin: 0.65rem auto;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 0.95rem;
+    max-width: 600px;
+  }
+
+  .book-container, main, article, section {
+    max-width: 100%;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  img, picture, svg, canvas, video {
+    display: block;
+    visibility: visible;
+    opacity: 1;
+    max-width: min(100%, 760px) !important;
+    width: auto;
+    height: auto !important;
+    max-height: min(62vh, 520px) !important;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.09);
+    margin: 0.75rem auto;
+  }
+
+  #cover img {
+    display: block !important;
+    max-width: min(100%, 640px) !important;
+    max-height: min(44vh, 340px) !important;
+    box-shadow: none;
+    margin-top: 0.1rem !important;
+  }
+
+  .photo-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+    align-items: start;
+    margin: 0.85rem 0;
+  }
+
+  .photo-card {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .photo-card img {
+    width: 100%;
+    max-width: 100% !important;
+    max-height: min(54vh, 440px) !important;
+  }
+
+  .caption-red, .caption-hollow, .auto-caption-context, figcaption {
+    font-size: clamp(0.92rem, 1.5vw, 1.02rem);
+    line-height: 1.2;
+    margin-top: 0.3rem;
+    margin-bottom: 0.7rem;
+    text-align: center;
+  }
+
+  .cover-subtitle-caption {
+    margin: 0.45rem auto 0.9rem;
+    padding: 0.65rem 1rem;
+    max-width: 640px;
+    background: var(--bg-sidebar, #f7f5f0);
+    border: 1px solid var(--border, #e2ddd2);
+    border-radius: 8px;
+    text-align: center;
+  }
+
+  .web-intro {
+    font-size: clamp(0.96rem, 1.6vw, 1.05rem);
+    line-height: 1.22;
+    margin: 0;
+  }
+
+  .chapter-header {
+    margin: 1.3rem 0 0.55rem;
+  }
+
+  .chapter-supplement {
+    background: #fcfaf5;
+    border-left: 3px solid var(--accent-gold, #b68d40);
+    padding: 0.55rem 0.85rem;
+    margin: 0 0 0.85rem;
+    border-radius: 0 6px 6px 0;
+    font-size: clamp(0.96rem, 1.6vw, 1.05rem);
+    line-height: 1.22;
+    text-indent: 0 !important;
+  }
+
+  hr.page-break, hr.web-section-divider {
+    border: none;
+    border-top: 1px solid var(--border, #e2ddd2);
+    margin: 0.95rem 0;
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  @media (max-width: 768px) {
+    html {
+      font-size: 16px;
+    }
+
+    .layout,
+    .page-wrapper,
+    .book-layout,
+    .main-wrapper,
+    .content-wrapper {
+      display: block;
+    }
+
+    aside,
+    .sidebar,
+    .toc-sidebar,
+    .left-sidebar,
+    .book-toc,
+    nav.toc {
+      position: static !important;
+      max-height: none !important;
+      overflow-y: visible !important;
+      width: 100% !important;
+    }
+
+    body {
+      font-size: 1.05rem;
+      line-height: 1.22;
+    }
+
+    .photo-row {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    img, .photo-card img {
+      max-width: 100% !important;
+      max-height: 55vh !important;
+    }
+
+    #cover img {
+      display: block !important;
+      max-width: 100% !important;
+      max-height: 36vh !important;
+    }
+
+    .cover-subtitle-caption {
+      padding: 0.6rem 0.8rem;
+    }
+  }
+</style>
+<style>
+  /* 強化：地獄章節及雙圖並排樣式 */
+  .hell-photo-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 20px !important;
+    align-items: start !important;
+    margin: 24px 0 !important;
+    clear: both !important;
+  }
+  .hell-photo-grid .photo-card {
+    float: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+  .hell-photo-grid .photo-card img {
+    width: 100% !important;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+  @media (max-width: 768px) {
+    .hell-photo-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+</style>
+<style>
+/* 首頁主標題（比照後續章節標題特效，不依賴圖片） */
+.hero-title-wrap {
+  text-align: center;
+  margin: 24px auto 20px;
+  padding: 8px 16px;
+}
+.hero-title {
+  display: inline-block;
+  margin: 0;
+  font-size: clamp(1.9rem, 4.2vw, 3rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+  background: linear-gradient(135deg, #5c3d1e 0%, #9c6628 45%, #c98a3a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  position: relative;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+.hero-title::after {
+  content: "";
+  display: block;
+  width: 68%;
+  height: 3px;
+  margin: 10px auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #c98a3a, #8b5a2b, #c98a3a, transparent);
+}
+
+/* 右下角懸浮回首頁按鈕 */
+.back-to-top-float {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 999;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #6b4423;
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
+}
+.back-to-top-float:hover {
+  background: #8b5a2b;
+  transform: translateY(-2px);
+}
+
+/* 左側目錄固定跟隨捲動（只針對外層目錄容器，不影響內部項目與按鈕） */
+@media (min-width: 901px) {
+  aside.toc,
+  nav.toc,
+  .toc-sidebar,
+  #toc,
+  #sidebar,
+  .sidebar-toc {
+    position: fixed !important;
+    top: 20px;
+    left: 20px;
+    width: 240px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    z-index: 900;
+  }
+
+  /* 避免目錄內部的連結/項目/徽章被套用到 fixed 或擠成一列 */
+  aside.toc *,
+  nav.toc *,
+  .toc-sidebar *,
+  #toc *,
+  #sidebar *,
+  .sidebar-toc * {
+    position: static !important;
+    max-height: none !important;
+  }
+
+  .main-content,
+  .content,
+  main {
+    margin-left: 280px;
+  }
+}
+
+/* 窄螢幕 / 手機版避免目錄遮住文章 */
+@media (max-width: 900px) {
+  aside.toc,
+  nav.toc,
+  .toc-sidebar,
+  #toc,
+  #sidebar,
+  .sidebar-toc {
+    position: static !important;
+    width: auto;
+    max-height: none;
+    margin-bottom: 16px;
+  }
+  .back-to-top-float {
+    right: 14px;
+    bottom: 14px;
+    padding: 9px 14px;
+    font-size: 13px;
+  }
+}
+</style>
+
+<style id="cover-spacing-fix">
+  /* ── 首頁：壓縮多餘留白、放大封面照片 ── */
+  #cover {
+    padding: 4px 0 14px !important;
+  }
+  #cover .hero-title-wrap {
+    margin: 4px auto 8px !important;
+    padding: 2px 12px !important;
+  }
+  #cover .hero-title {
+    line-height: 1.15 !important;
+  }
+  #cover .hero-title::after {
+    margin: 6px auto 0 !important;
+  }
+  #cover .cover-subtitle-caption {
+    margin: 2px auto 8px !important;
+    padding: 8px 12px !important;
+  }
+  #cover .cover-subtitle-caption .web-subtitle {
+    margin-bottom: 2px !important;
+  }
+  #cover .cover-subtitle-caption .web-intro {
+    margin-top: 4px !important;
+  }
+  #cover .divider-img {
+    max-width: 86% !important;
+    max-height: 20px !important;
+    margin: 4px auto !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+  #cover img.cover-photo {
+    max-width: min(100%, 680px) !important;
+    max-height: min(72vh, 560px) !important;
+    margin: 6px auto !important;
+    border-radius: 10px !important;
+  }
+  #cover .cover-meta {
+    margin-top: 8px !important;
+  }
+  #cover .school-name {
+    margin-bottom: 4px !important;
+    font-size: 1.4rem !important;
+  }
+  #cover .student-info {
+    line-height: 1.65 !important;
+  }
+  @media (max-width: 600px) {
+    #cover {
+      padding: 4px 0 10px !important;
+    }
+    #cover .cover-subtitle-caption {
+      padding: 6px 10px !important;
+    }
+    #cover img.cover-photo {
+      max-width: 100% !important;
+      max-height: min(60vh, 460px) !important;
+    }
+  }
+</style>
+
+
+<style id="iphone-safari-fix">
+  /* =========================================================
+     整體字體與行距：字大一點、行距小一點
+     ========================================================= */
+  html {
+    font-size: 17px !important;
+    -webkit-text-size-adjust: 100% !important;
+  }
+
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+
+  body {
+    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif !important;
+    line-height: 1.48 !important;
+  }
+
+  p, li, dd, blockquote {
+    font-size: 1.22rem !important;
+    line-height: 1.45 !important;
+    margin-top: 0 !important;
+    margin-bottom: 0.55rem !important;
+    text-align: justify !important;
+  }
+
+  p {
+    text-indent: 2em;
+  }
+
+  p.no-indent,
+  .chapter-supplement,
+  .cover-subtitle-caption p {
+    text-indent: 0 !important;
+  }
+
+  .web-intro {
+    font-size: 1.12rem !important;
+    line-height: 1.5 !important;
+    margin-top: 4px !important;
+  }
+
+  .chapter-supplement {
+    font-size: 1.13rem !important;
+    line-height: 1.48 !important;
+    padding: 0.5rem 0.85rem !important;
+    margin: 0 0 0.75rem !important;
+  }
+
+  .caption-red,
+  .caption-hollow,
+  .auto-caption-context,
+  figcaption {
+    font-size: 1.15rem !important;
+    line-height: 1.35 !important;
+    margin-top: 0.3rem !important;
+    margin-bottom: 0.65rem !important;
+  }
+
+  .section-title {
+    font-family: "Noto Serif TC", "DFKai-SB", "BiauKai", serif !important;
+    font-size: clamp(1.95rem, 4vw, 2.45rem) !important;
+    line-height: 1.2 !important;
+    letter-spacing: 3px !important;
+    margin: 0 !important;
+  }
+
+  .chapter-header {
+    margin: 1rem 0 0.45rem !important;
+    scroll-margin-top: 60px !important;
+  }
+
+  .chapter-label {
+    margin-bottom: 6px !important;
+  }
+
+  hr.page-break,
+  hr.web-section-divider {
+    margin: 18px 0 !important;
+  }
+
+  /* =========================================================
+     首頁上方留白大幅壓縮
+     ========================================================= */
+  #cover,
+  .cover-section,
+  .book-container > section:first-child,
+  main > section:first-child {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+  }
+
+  #cover {
+    padding: 0 0 10px !important;
+    margin: 0 !important;
+  }
+
+  #cover .hero-title-wrap {
+    margin: 0 auto 4px !important;
+    padding: 0 8px !important;
+  }
+
+  #cover .hero-title {
+    margin: 0 !important;
+    line-height: 1.1 !important;
+  }
+
+  #cover .hero-title::after {
+    margin: 5px auto 0 !important;
+  }
+
+  #cover .cover-subtitle-caption {
+    margin: 2px auto 8px !important;
+    padding: 6px 12px !important;
+  }
+
+  #cover .divider-img {
+    max-width: 84% !important;
+    max-height: 16px !important;
+    margin: 3px auto !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+
+  #cover img.cover-photo {
+    max-width: min(100%, 660px) !important;
+    max-height: min(68vh, 520px) !important;
+    margin: 4px auto 6px !important;
+    border-radius: 10px !important;
+  }
+
+  #cover .cover-meta {
+    margin-top: 4px !important;
+  }
+
+  #cover .school-name {
+    margin-bottom: 4px !important;
+    font-size: 1.4rem !important;
+  }
+
+  #cover .student-info {
+    line-height: 1.6 !important;
+    font-size: 1.2rem !important;
+  }
+
+  /* =========================================================
+     圖片尺寸與排版
+     ========================================================= */
+  img, picture, svg, canvas, video {
+    max-width: min(100%, 760px) !important;
+    height: auto !important;
+    max-height: min(60vh, 500px) !important;
+    object-fit: contain;
+    border-radius: 8px;
+    margin: 0.65rem auto !important;
+  }
+
+  .photo-row {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
+    gap: 0.85rem !important;
+    margin: 0.75rem 0 !important;
+  }
+
+  .photo-card img {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .hell-photo-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 16px !important;
+  }
+
+  .hell-photo-grid .photo-card img {
+    width: 100% !important;
+  }
+
+  /* =========================================================
+     電腦版：左目錄固定跟隨、右文章正常顯示
+     ========================================================= */
+  @media (min-width: 961px) {
+    .mobile-header {
+      display: none !important;
+    }
+
+    .page-layout {
+      display: flex !important;
+      align-items: flex-start !important;
+      max-width: 1180px !important;
+      margin: 0 auto !important;
+      padding: 8px 20px 56px !important;
+      gap: 24px !important;
+    }
+
+    .toc-sidebar {
+      position: sticky !important;
+      top: 10px !important;
+      left: auto !important;
+      width: 248px !important;
+      max-height: calc(100vh - 20px) !important;
+      overflow-y: auto !important;
+      flex-shrink: 0 !important;
+      margin: 0 !important;
+      padding: 14px 14px !important;
+      border-radius: 14px !important;
+      z-index: 20 !important;
+    }
+
+    .toc-sidebar * {
+      position: static !important;
+      max-height: none !important;
+    }
+
+    main,
+    .book-container {
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
+      max-width: 860px !important;
+      padding: 18px 42px 40px !important;
+      border-radius: 16px !important;
+    }
+  }
+
+  /* =========================================================
+     手機 / 平板：修正原本 flex 擠壓造成空白
+     ========================================================= */
+  @media (max-width: 960px) {
+    html {
+      font-size: 16px !important;
+    }
+
+    .mobile-header {
+      display: flex !important;
+      position: sticky !important;
+      top: 0 !important;
+      padding: 8px 12px !important;
+      min-height: 46px !important;
+      z-index: 160 !important;
+    }
+
+    .mobile-header-title {
+      font-size: 1rem !important;
+    }
+
+    .page-layout {
+      display: block !important;
+      flex-direction: column !important;
+      padding: 8px 10px 56px !important;
+      margin: 0 !important;
+      gap: 0 !important;
+    }
+
+    /* 關鍵：手機版目錄改成抽屜，不再佔據 flex 空間 */
+    .toc-sidebar {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 272px !important;
+      max-width: 84vw !important;
+      height: 100vh !important;
+      max-height: 100vh !important;
+      margin: 0 !important;
+      transform: translateX(-105%) !important;
+      transition: transform 0.26s ease !important;
+      z-index: 150 !important;
+      overflow-y: auto !important;
+      border-radius: 0 14px 14px 0 !important;
+    }
+
+    .toc-sidebar.open {
+      transform: translateX(0) !important;
+    }
+
+    .toc-close {
+      display: inline-block !important;
+    }
+
+    /* 主內容強制 100% 寬，避免被壓成 0 寬 */
+    main,
+    .book-container {
+      display: block !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 auto !important;
+      padding: 14px 14px 30px !important;
+      border-radius: 12px !important;
+      flex: none !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+    }
+
+    p, li, dd, blockquote {
+      font-size: 1.2rem !important;
+      line-height: 1.45 !important;
+    }
+
+    .web-intro,
+    .chapter-supplement {
+      font-size: 1.1rem !important;
+      line-height: 1.48 !important;
+    }
+
+    .float-right-box {
+      float: none !important;
+      width: 100% !important;
+      max-width: 340px !important;
+      margin: 12px auto !important;
+    }
+
+    .hell-photo-grid,
+    .photo-row {
+      grid-template-columns: 1fr !important;
+    }
+
+    .leaf-left,
+    .leaf-right {
+      display: none !important;
+    }
+
+    #cover img.cover-photo {
+      max-width: 100% !important;
+      max-height: min(58vh, 440px) !important;
+    }
+  }
+
+  /* 錨點捲動位置，避免被手機頂部 bar 擋住 */
+  section[id],
+  .chapter-header[id] {
+    scroll-margin-top: 56px !important;
+  }
+</style>
+
+<style id="iphone-readability-fix">
+  html {
+    font-size: 16px !important;
+    -webkit-text-size-adjust: 100% !important;
+  }
+
+  body {
+    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif !important;
+    overflow-x: clip !important;
+  }
+
+  /* 電腦版（> 960px）：右邊內文放大但行距收緊、左邊目錄收緊 */
+  @media (min-width: 961px) {
+    body {
+      font-size: 18px !important;
+      line-height: 1.45 !important;
+    }
+
+    .book-container p,
+    .book-container li,
+    .book-container dd,
+    .book-container blockquote {
+      font-size: 18px !important;
+      line-height: 1.45 !important;
+      margin-top: 0 !important;
+      margin-bottom: 0.65rem !important;
+    }
+
+    .web-intro,
+    .chapter-supplement {
+      font-size: 16.5px !important;
+      line-height: 1.42 !important;
+    }
+
+    .caption-red,
+    .caption-hollow,
+    .auto-caption-context,
+    figcaption {
+      font-size: 15px !important;
+      line-height: 1.35 !important;
+    }
+
+    /* 左側目錄：縮小上下間距與行高 */
+    .toc-sidebar {
+      padding: 14px 12px !important;
+    }
+
+    .toc-list li {
+      margin-bottom: 1px !important;
+    }
+
+    .toc-link {
+      font-size: 14px !important;
+      line-height: 1.25 !important;
+      padding: 4px 8px !important;
+      gap: 7px !important;
+      align-items: flex-start !important;
+    }
+
+    .toc-num {
+      font-size: 12px !important;
+      line-height: 1.2 !important;
+      padding: 2px 5px !important;
+      min-width: 30px !important;
+    }
+
+    .toc-top-btn {
+      margin-top: 10px !important;
+      padding: 6px 10px !important;
+      font-size: 13px !important;
+    }
+  }
+
+  /* 手機／平板版（<= 960px）：維持較緊湊好讀的字級與行距 */
+  @media (max-width: 960px) {
+    body {
+      font-size: 14px !important;
+      line-height: 1.38 !important;
+    }
+
+    .book-container p,
+    .book-container li,
+    .book-container dd,
+    .book-container blockquote {
+      font-size: 14px !important;
+      line-height: 1.38 !important;
+      margin-top: 0 !important;
+      margin-bottom: 0.55rem !important;
+    }
+
+    .web-intro,
+    .chapter-supplement {
+      font-size: 14px !important;
+      line-height: 1.4 !important;
+    }
+
+    .caption-red,
+    .caption-hollow,
+    .auto-caption-context,
+    figcaption {
+      font-size: 13px !important;
+      line-height: 1.32 !important;
+    }
+  }
+
+  /* 封面楓葉不擋字（兩端共用） */
+  .cover-meta {
+    position: static !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin-top: 12px !important;
+  }
+
+  .cover-meta .leaf-left,
+  .cover-meta .leaf-right {
+    position: static !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    width: 64px !important;
+    max-width: 64px !important;
+    max-height: 64px !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    opacity: 0.85 !important;
+    display: inline-block !important;
+  }
+
+  .cover-meta .school-name {
+    font-size: 1.25rem !important;
+    line-height: 1.4 !important;
+    margin-bottom: 4px !important;
+  }
+
+  .cover-meta .student-info {
+    font-size: 15px !important;
+    line-height: 1.65 !important;
+    text-align: center !important;
+  }
+
+  @media (min-width: 480px) {
+    .cover-meta-leaves-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 4px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .book-container {
+      padding: 16px 14px 28px !important;
+    }
+
+    .cover-meta .leaf-left,
+    .cover-meta .leaf-right {
+      display: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progressBar" style="width: 0%;"></div>
+<header class="mobile-header">
+<span class="mobile-header-title">收集星星的人：外公的青春與打拚回憶錄</span>
+<button aria-label="開啟目錄" class="menu-btn" id="menuBtn">☰ 目錄</button>
+</header>
+<div class="toc-overlay" id="tocOverlay"></div>
+<div class="page-layout">
+<!-- Sticky Sidebar TOC -->
+<nav aria-label="章節目錄" class="toc-sidebar" id="tocSidebar">
+<div class="toc-header">
+<h2 class="toc-heading">章節目錄</h2>
+<button aria-label="關閉目錄" class="toc-close" id="tocClose">×</button>
+</div>
+<ul class="toc-list">
+<li><a class="toc-link active" href="#cover"><span class="toc-num">封面</span><span class="toc-title">收集星星的人：外公的青春與打拚回憶錄</span></a></li>
+<li><a class="toc-link" href="#ch-1"><span class="toc-num">01</span><span class="toc-title">努力的澎湖人</span></a></li>
+<li><a class="toc-link" href="#ch-2"><span class="toc-num">02</span><span class="toc-title">台灣人的志氣</span></a></li>
+<li><a class="toc-link" href="#ch-3"><span class="toc-num">03</span><span class="toc-title">戀戀書中情</span></a></li>
+<li><a class="toc-link" href="#ch-4"><span class="toc-num">04</span><span class="toc-title">機車紅娘</span></a></li>
+<li><a class="toc-link" href="#ch-5"><span class="toc-num">05</span><span class="toc-title">風雨故人來</span></a></li>
+<li><a class="toc-link" href="#ch-6"><span class="toc-num">06</span><span class="toc-title">地獄</span></a></li>
+<li><a class="toc-link" href="#ch-7"><span class="toc-num">07</span><span class="toc-title">一枝草一點露</span></a></li>
+<li><a class="toc-link" href="#ch-8"><span class="toc-num">08</span><span class="toc-title">外婆傳奇全都錄</span></a></li>
+<li><a class="toc-link" href="#ch-9"><span class="toc-num">09</span><span class="toc-title">燒餅娃娃的獎學金</span></a></li>
+<li><a class="toc-link" href="#ch-10"><span class="toc-num">10</span><span class="toc-title">白蟻的下午茶</span></a></li>
+<li><a class="toc-link" href="#ch-11"><span class="toc-num">11</span><span class="toc-title">感恩的心</span></a></li>
+<li><a class="toc-link" href="#ch-12"><span class="toc-num">後記</span><span class="toc-title">心得</span></a></li>
+</ul>
+<a class="toc-top-btn" href="#cover">↑ 回到封面頂端</a>
+</nav>
+<!-- Main Content -->
+<main class="book-container">
+<!-- Page 1: Cover -->
+<section class="cover" id="cover">
+<div class="hero-title-wrap"><h1 class="hero-title">收集星星的人</h1></div><div class="cover-subtitle-caption"><p class="web-subtitle no-indent">—— 外公的青春與打拚回憶錄 ——</p><p class="web-intro">這份報告記錄了我與外公（林再耀）的訪談。透過他的口述，重現那段從少年求學、創業挫敗、咬牙還債到一家人齊心打拚的真實歲月，將那些藏在平凡與風雨裡的微光，都溫柔地收進文字中。</p></div>
+<img alt="分隔線" class="divider-img" src="https://raw.githubusercontent.com/dustinchen26/grandpa/refs/heads/master/16.gif"/>
+<img alt="外公全家福舊照" class="cover-photo" data-docx-media="image3.png" src="https://raw.githubusercontent.com/dustinchen26/grandpa/refs/heads/master/01.jpg" loading="lazy" decoding="async"  />
+<img alt="分隔線" class="divider-img" src="https://raw.githubusercontent.com/dustinchen26/grandpa/refs/heads/master/16.gif"/>
+<div class="cover-meta">
+<div class="cover-meta-leaves-row" aria-hidden="true"><img alt="楓葉裝飾" class="leaf-left" src="data:image/jpeg;base64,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"  /><img alt="樹葉裝飾" class="leaf-right" src="data:image/jpeg;base64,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"  /></div>
+<div class="school-name">高雄市鹽埕區忠孝國民小學</div>
+<div class="student-info">
+        姓　名：陳智禮<br/>
+        班　級：六年一班<br/>
+        指導老師：趙美華老師
+      </div>
+</div>
+</section>
+<hr class="page-break"/>
+<!-- Page 2: 努力的澎湖人 -->
+<section>
+<div class="chapter-header" id="ch-1"><span class="chapter-label">第 1 章</span><h2 class="section-title">努力的澎湖人</h2></div><p class="chapter-supplement no-indent">說起我的青春，就從澎湖開始。海島風大、土地貧瘠，日子並不好過，卻也磨出我刻苦耐勞、不輕言放棄的性格。</p>
+<p class="no-indent"><span class="drop-cap">小</span>時後，由於是在日據時期，大家的生活都很貧苦，有白米飯吃就很不錯了，最常吃的是地瓜稀飯配自己醃的醬瓜。白米少的可憐，有時候只啃地瓜簽與蘿蔔乾，喝的是地下水，穿的是麵粉袋做的內衣褲，衣服是自己媽媽縫的。</p>
+<p>但是我的童年過得很富裕，因為我的父親十幾歲從澎湖跨海來台，辛勤工作，努力打拼，因為做人厚道，後來成為進出口商，生意蒸蒸日上，賺了不少錢，所以家庭的經濟也比別人好很多。</p>
+<img alt="星星分隔線" class="star-divider" src="https://raw.githubusercontent.com/dustinchen26/grandpa/refs/heads/master/16.gif"  />
+<div class="photo-row">
+<div class="photo-card">
+<img alt="外公的爸爸(我的外曾祖父)" data-docx-media="image7.jpeg" src="https://raw.githubusercontent.com/dustinchen26/grandpa/refs/heads/master/02.jpg" style="max-height:360px;" loading="lazy" decoding="async"  />
+<div class="caption-red">外公的爸爸(我的外曾祖父)▲</div>
+</div>
+<div class="photo-card">
+<div class="caption-red">外公的媽媽(我的外曾祖母)▼</div>
+<img alt="外公的媽媽(我的外曾祖母)" data-docx-media="image8.jpeg" src="https://raw.githubusercontent.com/dustinchen26/grandpa/refs/heads/master/03.jpg" style="max-height:340px;" loading="lazy" decoding="async"  />
+</div>
+</div>
+</section>
+<hr class="page-break"/>
+<!-- Page 3: 台灣人的志氣 -->
+<section>
+<div class="chapter-header" id="ch-2"><span class="chapter-label">第 2 章</span><h2 class="section-title">台灣人的志氣</h2></div><p class="chapter-supplement no-indent">身為澎湖出身的台灣人，在時代與生活的考驗裡，我憑著一股不服輸的志氣與骨氣，一步步走出自己的路。</p>
+<p>在我讀小學時，我就讀的是日本人讀的學校(鼓山國小)，全校只有三個台灣人，所以常常被日本小朋友欺負，他們看不起台灣人，但是我們三個人的成績卻都很好，因為我們也不想輸給日本人，我們以成績來爭取榮譽，讓他們輸的心服口服。</p>
+<img alt="星星分隔線" class="star-divider" src="https://raw.githubusercontent.com/dustinchen26/grandpa/refs/heads/master/16.gif"  />
+<img alt="手繪插圖：三個考一百分的台灣小朋友與跌倒的日本小朋友" class="center-img" data-docx-media="image9.jpeg" src="https://raw.githubusercontent.com/dustinchen26/grandpa/refs/heads/master/04.jpg" style="max-width:520px;" loading="lazy" decoding="async"  />
+<div class="caption-red">▲三個考一百分的台灣小朋友與跌倒的日本小朋友</div>
+
+</section>
+<hr class="page-break"/>
+<!-- Page 4: 戀戀書中情 -->
+<section>
+<div class="chapter-header" id="ch-3"><span class="chapter-label">第 3 章</span><h2 class="section-title">戀戀書中情</h2></div><p class="chapter-supplement no-indent">讀書藏著我年輕時的寄託與夢想。</p>
+<p>國小快畢業時，由於常碰到空襲警報，因此學業中斷了一陣子，我們那時候的國中叫初中，必須用考的，但是我還是很順利的一路讀到雄中，雖然家裡有錢，但我還是很省，常常從家裡走到學校去讀書，也就是從鼓山區走到火車站，只為省下幾角，可以多買幾本書。</p>
+<p>雖然現在不太記得那些書名了。但我一向選傳記類的書來看，以增加人生的智慧，讓我在待人接物和為人處世的態度有極大的幫助。</p>
+<img alt="星星分隔線" class="star-divider" src="https://raw.githubusercontent.com/dustinchen26/grandpa/refs/heads/master/16.gif"  />
+</section>
+<!-- Page 4-5: 機車紅娘 -->
+<section>
+<div class="chapter-header" id="ch-4"><span class="chapter-label">第 4 章</span><h2 class="section-title">機車紅娘</h2></div><p class="chapter-supplement no-indent">一輛機車串起的生活日常與緣分。無論是奔波往返還是意外牽起的姻緣，都成了回憶裡鮮明又溫暖的畫面。</p>
+<p>雄中畢業後，便幫父親做生意，後來，有個媒人介紹你的外婆給我認識，外婆住在東港，我為了追你外婆，買了一輛機車，當時的機車在全高雄市還不到十輛，每當我騎機車到東港，跟你的外婆約會，你的三個舅公都會跑出來摸我的機車，他們都好羨慕，由於我的窮追不捨，後來終於把我的老婆娶回家。</p>
+<p>朋友都取笑我，如果沒有這部機車紅娘，哪能讓我娶到你那美麗又賢慧的外婆。</p>
+<img alt="星星分隔線" class="star-divider" src="https://raw.githubusercontent.com/dustinchen26/grandpa/refs/heads/master/16.gif"  />
+<div class="caption-hollow">照片中的機車夠拉風吧!</div>
+<img alt="外公騎機車舊照" class="center-img shadow" data-docx-media="image10.jpeg" src="https://raw.githubusercontent.com/dustinchen26/grandpa/refs/heads/master/05.jpg" style="max-width:580px;" loading="lazy" decoding="async"  />
+<div class="caption-red">▲這一部就是我的機車紅娘!</div>
+</section>
+<hr class="page-break"/>
+<!-- Page 5-6: 風雨故人來 -->
+<section>
+<div class="chapter-header" id="ch-5"><span class="chapter-label">第 5 章</span><h2 class="section-title">風雨故人來</h2></div><p class="chapter-supplement no-indent">在風雨交加或人生低潮時重逢的故人，往往最能映照出情誼的重量。</p>
+<p>結婚後不久，我就接到徵召令，到金門去當通訊兵，正好碰到八二三砲戰，同伴死了很多人，差一點我就回不了台灣，回到台灣幾年後，我的父親便因為年輕時過度操勞，不幸過世了，由於父親對工人很好，還把家前面靠馬路的一大塊空地免費給三輪車夫停車及休息之用，所以他出殯那一天，雖然刮風下雨，還是有不少工人爭著幫忙抬棺材，三輪車夫也全部停業一天，送我父親最後一程，場面非常盛大，讓我很感動，父親的慈悲待人接物，給了我最大的身教，也影響我一輩子為人處世的態度。</p>
+<img alt="星星分隔線" class="star-divider" src="https://raw.githubusercontent.com/dustinchen26/grandpa/refs/heads/master/16.gif"  />
+<div class="photo-row">
+<div class="photo-card">
+<img alt="送葬的三輪車隊" data-docx-media="image11.jpeg" src="https://raw.githubusercontent.com/dustinchen26/grandpa/refs/heads/master/06.jpg" loading="lazy" decoding="async"  />
+<div class="caption-red">▲送葬的三輪車隊</div>
+</div>
+<div class="photo-card">
+<div class="caption-red">抬棺工人▼</div>
+<img alt="抬棺工人" data-docx-media="image12.jpeg" src="https://raw.githubusercontent.com/dustinchen26/grandpa/refs/heads/master/07.jpg" loading="lazy" decoding="async"  />
+</div>
+</div>
+</section>
+<hr class="page-break"/>
+<!-- Page 6-7: 地獄 -->
+<section class="clearfix">
+<div class="chapter-header" id="ch-6"><span class="chapter-label">第 6 章</span><h2 class="section-title">地獄</h2></div><p class="chapter-supplement no-indent">從鹽埕皮鞋店遭捲款、賣房還債到仁武養雞遇雞瘟，我與外婆開小雜貨店、清晨送燒餅風雨無阻，一步步走過最難熬的關卡。</p>
+
+<p>父親過世後，我繼承了父親一部份的財產(因為我有五個兄弟)，經營事業時，由於年少不懂人心險惡，在鹽埕國小旁，我開了一家皮鞋店，卻被合夥人捲款潛逃到香港，為了不欠別人錢，所以賣掉大部分的家產及好幾棟房子，家庭環境好像從天堂跌到地獄，手頭上只剩下最後一點點的錢，便到仁武附近的山上養了好幾萬隻雞。</p>
+<p>沒想到又碰到雞瘟，一夕之間，負債累累，還好你外婆娘家是做雜貨店批發，為了養家活口，所以你外婆就開了一間小雜貨店兼賣冰棒，開始做生意，一邊還欠債，一邊撫養兒女，那時小孩都在讀國小，為了儘早還債，我請了一位外省師父做燒餅，批發給豆漿店，每天早上四、五點大家都還在睡覺的時候，我就起來整理燒餅，然後再送貨出去，不管刮颱風或下大雨，一年三百六十五天，除了過年，都沒有休息，心裡只想著早點把債務還清。</p><div class="photo-row">
+<div class="photo-card">
+<img alt="外婆的小雜貨店" data-docx-media="image13.jpeg" src="https://raw.githubusercontent.com/dustinchen26/grandpa/refs/heads/master/08.jpg" loading="lazy" decoding="async"  />
+<div class="caption-red">外婆的小雜貨店▲</div>
+</div>
+<div class="photo-card">
+<img alt="皇冠皮鞋公司 林再耀" data-docx-media="image14.jpeg" src="https://raw.githubusercontent.com/dustinchen26/grandpa/refs/heads/master/09.jpg" loading="lazy" decoding="async"  />
+<div class="caption-red">皇冠皮鞋公司 林再耀▲</div>
+</div>
+</div>
+</section>
+<hr class="page-break"/>
+<!-- Page 7-8: 一枝草一點露 -->
+<section>
+<div class="chapter-header" id="ch-7"><span class="chapter-label">第 7 章</span><h2 class="section-title">一枝草一點露</h2></div><p class="chapter-supplement no-indent">看似無路的處境，總有微小的希望與善意支撐著走下去。</p>
+<p>在風雨飄搖，家道中落時，幸虧兒女們都很孝順，你媽媽讀小學四年級下課後便會幫忙照顧家裡雜貨店生意，還會騎腳踏車幫忙送貨，或許你不相信，在你媽媽小學五年級便會騎腳踏車載著一包二十幾公斤跟她體重一樣重的麵粉到人家家，從來不喊累，台灣俗話說:一枝草一點露，只要努力就會成功，就能出頭，那時全家人的努力終於有了回報，生活環境也漸漸有了改善。</p>
+<img alt="星星分隔線" class="star-divider" src="https://raw.githubusercontent.com/dustinchen26/grandpa/refs/heads/master/16.gif"  />
+<div class="photo-row">
+<div class="photo-card">
+<img alt="外公外婆抱著大阿姨的合照" data-docx-media="image15.png" src="https://raw.githubusercontent.com/dustinchen26/grandpa/refs/heads/master/10.jpg" loading="lazy" decoding="async"  />
+<div class="caption-red">外公外婆抱著大阿姨的合照▲</div>
+</div>
+<div class="photo-card">
+<img alt="外婆抱著媽媽的照片" data-docx-media="image16.png" src="https://raw.githubusercontent.com/dustinchen26/grandpa/refs/heads/master/11.jpg" loading="lazy" decoding="async"  />
+<div class="caption-red">外婆抱著媽媽的照片▲</div>
+</div>
+</div>
+</section>
+<hr class="page-break"/>
+<!-- Page 8-9: 外婆傳奇全都錄 -->
+<section class="clearfix">
+<div class="chapter-header" id="ch-8"><span class="chapter-label">第 8 章</span><h2 class="section-title">外婆傳奇全都錄</h2></div><p class="chapter-supplement no-indent">外婆的陪伴、智慧與包容</p>
+<div class="float-right-box">
+<img alt="外婆拿著相機" data-docx-media="image17.jpeg" src="https://raw.githubusercontent.com/dustinchen26/grandpa/refs/heads/master/12.jpg" loading="lazy" decoding="async"  />
+<div class="caption-red">外婆拿著相機很酷吧!▲</div>
+</div>
+<p>不幸在你媽媽六年級快畢業的時候，我發生車禍，腳受傷沒辦法送貨，都是由外婆及你的大阿姨還有你媽媽輪流送貨才撐住雜貨店及燒餅的生意。你外婆很厲害喔！頭腦像電腦，雖然他只有國中畢業，因為你外婆的爸爸重男輕女，女孩子只能讀到國中畢業，但是男孩子卻各個是大學畢業，你大舅公是台大土木工程系畢業，二舅公是醫學院畢業，三舅公是高中畢業，四舅公是成大電機系畢業，各個都很有成就，而你的外婆跟姨婆國中畢業後，就開始學做生意賺錢養家。我們店裡的雜貨有一兩千種，只要問一聲，外婆就知道成本及售價和放置的位置，由於外婆待人客氣，東西價錢又實在，所以店裡生意始終都很好。</p>
+<img alt="星星分隔線" class="star-divider" src="https://raw.githubusercontent.com/dustinchen26/grandpa/refs/heads/master/16.gif"  />
+</section>
+<!-- Page 9-10: 燒餅娃娃的獎學金 -->
+<section>
+<div class="chapter-header" id="ch-9"><span class="chapter-label">第 9 章</span><h2 class="section-title">燒餅娃娃的獎學金</h2></div><p class="chapter-supplement no-indent">求學或生活的點滴，承載著家人期盼與努力爭氣的心情。</p>
+<p>你媽媽晚上看店時都不忘記讀書，她國中一年級時，成績都是全班第一，可以領獎學金，為了領獎學金，我還特地跑去刻了一個印章，送去學校，這是我引以為傲的地方，但是她也常被罰站在教室門口，因為送完燒餅到學校時，常常遲到，卻不願意讓老師知道她遲到的原因，直到畢業，這點讓我感到非常心疼，常覺得對不起你媽媽。</p>
+<p>本來你媽媽希望能讀高中然後考醫學院，卻因為家境的關係，另外弟弟妹妹還在讀書，只好選擇就讀市立雄商，早上沿路送燒餅，然後再到學校上課，直到畢業，所以我希望你能用功讀書，將來好好孝順你母親，完成她的心願，因為她實在很想讀醫學院。</p>
+<img alt="星星分隔線" class="star-divider" src="https://raw.githubusercontent.com/dustinchen26/grandpa/refs/heads/master/16.gif"  />
+<img alt="媽媽小時候照片" class="center-img shadow" data-docx-media="image18.jpeg" src="https://raw.githubusercontent.com/dustinchen26/grandpa/refs/heads/master/13.jpg" style="max-width:440px;" loading="lazy" decoding="async"  />
+<div class="caption-red">媽媽小時候照片▲</div>
+</section>
+<hr class="page-break"/>
+<!-- Page 10-11: 白蟻的下午茶 -->
+<section>
+<div class="chapter-header" id="ch-10"><span class="chapter-label">第 10 章</span><h2 class="section-title">白蟻的下午茶</h2></div><p class="chapter-supplement no-indent">老屋歲月、生活趣事與對過往環境的細膩觀察。</p>
+<p>現代的孩子真幸福，連理個頭髮都得上美容院，我們學生時代男生全部都理光頭，女孩子則是清湯掛麵，不用為打理頭髮煩惱，那時候也很少有人戴眼鏡，因為沒有電視可以看，也沒有電腦可以打，年輕時我的嗜好是收集郵票，還跟外國人通信，把用過的郵票撕下來經過泡水，洗去膠水，收集成一本一本，可惜因為不懂得如何保存，現在都被白蟻蛀掉了，那些郵票都成了白蟻的下午茶點心了，吃到他們的肚子去了，否則就可以傳給你們了!</p>
+<img alt="星星分隔線" class="star-divider" src="https://raw.githubusercontent.com/dustinchen26/grandpa/refs/heads/master/16.gif"  />
+<img alt="咖啡杯插圖" class="center-img" data-docx-media="image19.png" src="https://raw.githubusercontent.com/dustinchen26/grandpa/refs/heads/master/14.jpg" style="max-width:200px;" loading="lazy" decoding="async"  />
+</section>
+<hr class="page-break"/>
+<!-- Page 11-12: 感恩的心 -->
+<section>
+<div class="chapter-header" id="ch-11"><span class="chapter-label">第 11 章</span><h2 class="section-title">感恩的心</h2></div><p class="chapter-supplement no-indent">走過風雨與歲月沉澱後最真摯的感謝。</p>
+<p>這一生中，我碰到很多挫折，但是我卻沒有倒下來，只因為我不希望我的兒女被別人看不起。我相信只要肯努力總有成功的一天，皇天不負苦心人，我也終於把以前欠的債加倍還清了，想想，如果不是他們借我錢，我也不能很快站起來，人要知道感恩圖報，並且在有能力時，也要多幫助別人，將來有需要時，別人才會幫助你。</p>
+<img alt="星星分隔線" class="star-divider" src="https://raw.githubusercontent.com/dustinchen26/grandpa/refs/heads/master/16.gif"  />
+<img alt="澄清湖郊遊由外公幫全家照的照片" class="center-img shadow" data-docx-media="image20.png" src="https://raw.githubusercontent.com/dustinchen26/grandpa/refs/heads/master/15.jpg" style="max-width:580px;" loading="lazy" decoding="async"  />
+<div class="caption-red">澄清湖郊遊由外公幫全家照的照片▲</div>
+</section>
+<!-- Page 12-13: 心得 -->
+<section>
+<div class="chapter-header" id="ch-12"><span class="chapter-label">後記</span><h2 class="section-title">心得</h2></div><p class="chapter-supplement no-indent">留給後代子孫的生命啟示</p>
+<img alt="分隔線" class="divider-img" src="https://raw.githubusercontent.com/dustinchen26/grandpa/refs/heads/master/16.gif"  />
+<p>經過這次的訪問，讓我更認識我可愛、可敬、可佩的我。</p>
+<p>雖然我成長的路上碰到許多荊棘，被扎的滿身是傷，但我不放棄希望，跌倒了再爬起來，不像有些人，遇到困難只會怨天尤人或是逃避現實，不會想辦法度過難關。</p>
+<p>人的一生中有許多試鍊，唯有通過這些試鍊，就像努力破繭而出的蝴蝶，生命才會綻放出絢麗的光彩。</p>
+<p>我身為富家子弟，卻不揮霍，俗話說的好:由儉入奢易，由奢入儉難，雖然我們生活在物資充裕的年代，但也要懂得節省，不要白白浪費父母辛辛苦苦賺來的血汗錢。</p>
+<p>我覺得我們實在是太幸福了，吃好的、穿好的，用好的，比起我那個年代，不知好上幾千倍幾萬倍。上學也是一樣，不用怕空襲隨時會來，可以安心的聽老師講課。我常常覺得有些人身在福中不知福，常常要求這個，要求那個，永遠嫌東西不夠用，真是太不應該了。現在由於經濟不景氣，有人連午餐費都繳不出來，需要別人幫忙，就因這樣，我們要更珍惜我們所擁有的。</p>
+<p>我常說夜空中，佈滿了星星，星星有大有小，有明有暗，像人生有苦有樂、有聚有散，在我一生中，家人都是寶貝，如同星星一般，就算有時候星光微弱，但總有一天，這些星星會耀眼燦爛，我也要像我那樣愛自己的家人，把他們當成像星星一樣的珍惜他們。</p>
+</section>
+<footer class="book-footer">
+      收集星星的人 — 外公青春回憶錄
+    </footer>
+</main>
+</div>
+<script>
+  // Mobile Drawer Toggle
+  const menuBtn = document.getElementById('menuBtn');
+  const tocSidebar = document.getElementById('tocSidebar');
+  const tocOverlay = document.getElementById('tocOverlay');
+  const tocClose = document.getElementById('tocClose');
+
+  function openToc() {
+    tocSidebar.classList.add('open');
+    tocOverlay.classList.add('open');
+  }
+  function closeToc() {
+    tocSidebar.classList.remove('open');
+    tocOverlay.classList.remove('open');
+  }
+
+  menuBtn.addEventListener('click', openToc);
+  tocClose.addEventListener('click', closeToc);
+  tocOverlay.addEventListener('click', closeToc);
+
+  // Close drawer when clicking a TOC link on mobile
+  const tocLinks = document.querySelectorAll('.toc-link');
+  tocLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      if (window.innerWidth <= 960) {
+        closeToc();
+      }
+    });
+  });
+
+  // Reading Progress Bar & Back to Top Button
+  const progressBar = document.getElementById('progressBar');
+  const backToTop = document.getElementById('backToTop');
+
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    progressBar.style.width = progress + '%';
+
+    if (scrollTop > 400) {
+      backToTop.classList.add('show');
+    } else {
+      backToTop.classList.remove('show');
+    }
+  }, { passive: true });
+
+  if (backToTop) backToTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Highlight active chapter in TOC using IntersectionObserver
+  const targets = [document.getElementById('cover')].concat(
+    Array.from(document.querySelectorAll('.chapter-header'))
+  ).filter(Boolean);
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        tocLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, {
+    rootMargin: '-20% 0px -65% 0px',
+    threshold: 0
+  });
+
+  targets.forEach(el => observer.observe(el));
+</script>
+<script id="fixed-toc-script">
+document.addEventListener("DOMContentLoaded", function () {
+  const tocLinks = document.querySelectorAll(".toc-link");
+  const menuBtn = document.getElementById("menuBtn");
+  const tocSidebar = document.getElementById("tocSidebar");
+  const tocClose = document.getElementById("tocClose");
+  const tocOverlay = document.getElementById("tocOverlay");
+  const progressBar = document.getElementById("progressBar");
+
+  // 建立章節目標清單
+  const sections = [];
+  tocLinks.forEach((link) => {
+    const href = link.getAttribute("href");
+    if (href && href.startsWith("#")) {
+      const target = document.getElementById(href.slice(1));
+      if (target) {
+        sections.push({ id: href.slice(1), el: target, link: link });
+      }
+    }
+  });
+
+  // 切換左側目錄亮起狀態的函式
+  function setActiveLink(id) {
+    tocLinks.forEach((link) => {
+      if (link.getAttribute("href") === "#" + id) {
+        link.classList.add("active");
+      } else {
+        link.classList.remove("active");
+      }
+    });
+  }
+
+  // 防止點擊跳轉時被 scroll 事件誤判的小旗標
+  let isClickScrolling = false;
+  let scrollTimeout = null;
+
+  // 綁定點擊事件
+  tocLinks.forEach((link) => {
+    link.addEventListener("click", function () {
+      const href = this.getAttribute("href");
+      if (href && href.startsWith("#")) {
+        const targetId = href.slice(1);
+        setActiveLink(targetId);
+
+        isClickScrolling = true;
+        clearTimeout(scrollTimeout);
+        scrollTimeout = setTimeout(() => {
+          isClickScrolling = false;
+        }, 800);
+      }
+      // 手機版點選後自動收合目錄
+      if (tocSidebar && tocOverlay) {
+        tocSidebar.classList.remove("open");
+        tocOverlay.classList.remove("open");
+      }
+    });
+  });
+
+  // 捲動監聽：自動更新目錄亮起狀態與頂部閱讀進度條
+  window.addEventListener("scroll", function () {
+    // 1. 更新閱讀進度條
+    if (progressBar) {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = Math.min(100, Math.max(0, progress)) + "%";
+    }
+
+    // 2. 更新左側目錄亮起（捲動監聽）
+    if (!isClickScrolling && sections.length > 0) {
+      let currentId = sections[0].id;
+      const offset = 150; // 距離頂部 150px 內即切換為該章節
+
+      for (let i = 0; i < sections.length; i++) {
+        const rect = sections[i].el.getBoundingClientRect();
+        if (rect.top <= offset) {
+          currentId = sections[i].id;
+        } else {
+          break;
+        }
+      }
+
+      // 若已捲動到頁面最底部，強制亮起最後一個章節（心得）
+      if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 50) {
+        currentId = sections[sections.length - 1].id;
+      }
+
+      setActiveLink(currentId);
+    }
+  }, { passive: true });
+
+  // 手機版目錄開關
+  if (menuBtn && tocSidebar && tocOverlay) {
+    menuBtn.addEventListener("click", () => {
+      tocSidebar.classList.add("open");
+      tocOverlay.classList.add("open");
+    });
+  }
+  if (tocClose && tocSidebar && tocOverlay) {
+    tocClose.addEventListener("click", () => {
+      tocSidebar.classList.remove("open");
+      tocOverlay.classList.remove("open");
+    });
+  }
+  if (tocOverlay && tocSidebar) {
+    tocOverlay.addEventListener("click", () => {
+      tocSidebar.classList.remove("open");
+      tocOverlay.classList.remove("open");
+    });
+  }
+});
+</script>
+<script id="iphone-safari-fix-js">
+(function () {
+  'use strict';
+
+  var mobileQuery = window.matchMedia('(max-width: 960px)');
+
+  var menuBtn    = document.getElementById('menuBtn');
+  var tocSidebar = document.getElementById('tocSidebar');
+  var tocOverlay = document.getElementById('tocOverlay');
+  var tocClose   = document.getElementById('tocClose');
+
+  function openToc() {
+    if (tocSidebar) tocSidebar.classList.add('open');
+    if (tocOverlay) tocOverlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeToc() {
+    if (tocSidebar) tocSidebar.classList.remove('open');
+    if (tocOverlay) tocOverlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  if (menuBtn)    menuBtn.addEventListener('click', openToc);
+  if (tocClose)   tocClose.addEventListener('click', closeToc);
+  if (tocOverlay) tocOverlay.addEventListener('click', closeToc);
+
+  if (tocSidebar) {
+    tocSidebar.querySelectorAll('.toc-link, .toc-top-btn').forEach(function (link) {
+      link.addEventListener('click', function () {
+        if (mobileQuery.matches) {
+          setTimeout(closeToc, 250);
+        }
+      });
+    });
+  }
+
+  window.addEventListener('resize', function () {
+    if (!mobileQuery.matches) {
+      closeToc();
+    }
+  });
+
+  // 閱讀進度條
+  var progressBar = document.getElementById('progressBar');
+  function updateProgress() {
+    if (!progressBar) return;
+    var doc = document.documentElement;
+    var top = doc.scrollTop || document.body.scrollTop || 0;
+    var height = doc.scrollHeight - doc.clientHeight;
+    progressBar.style.width = (height > 0 ? (top / height) * 100 : 0) + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('resize', updateProgress);
+  updateProgress();
+
+  // 目錄高亮
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc-link'));
+  var sections = tocLinks.map(function (link) {
+    var href = link.getAttribute('href');
+    if (!href || href.charAt(0) !== '#') return null;
+    return document.querySelector(href);
+  });
+
+  function setActive(index) {
+    tocLinks.forEach(function (link, i) {
+      link.classList.toggle('active', i === index);
+    });
+  }
+
+  if (tocLinks.length && 'IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var idx = sections.indexOf(entry.target);
+          if (idx > -1) setActive(idx);
+        }
+      });
+    }, { rootMargin: '-25% 0px -60% 0px', threshold: 0 });
+
+    sections.forEach(function (section) {
+      if (section) observer.observe(section);
+    });
+  }
+
+  // 回到頂端：若頁面沒有按鈕，自動加一顆右下角懸浮鈕
+  var backBtn = document.querySelector('.back-to-top');
+  if (!backBtn && !document.querySelector('.back-to-top-float')) {
+    var a = document.createElement('a');
+    a.href = '#cover';
+    a.className = 'back-to-top-float';
+    a.textContent = '↑ 頂端';
+    document.body.appendChild(a);
+    backBtn = a;
+  }
+
+  if (backBtn) {
+    if (!backBtn.classList.contains('back-to-top-float')) {
+      window.addEventListener('scroll', function () {
+        backBtn.classList.toggle('show', window.scrollY > 400);
+      }, { passive: true });
+    }
+    backBtn.addEventListener('click', function (e) {
+      if (backBtn.getAttribute('href') === '#cover') {
+        e.preventDefault();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+})();
+</script>
+
+</body></html>
